@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #0b0f14;
+  --color-surface: #11161d;
+  --color-raised: #18202a;
+  --color-line: #222b36;
+  --color-ink: #e8edf4;
+  --color-muted: #8b96a5;
+  --color-read: #3987e5;
+  --color-write: #199e70;
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-crit: #e05252;
+}
+
+:root {
+  color-scheme: dark;
+}
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Values people copy, such as firmware versions and addresses. */
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* Condensed width of the same family, for large readouts. */
+.readout {
+  font-stretch: 72%;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+:focus-visible {
+  outline: 2px solid var(--color-read);
+  outline-offset: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+th,
+td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.num {
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
